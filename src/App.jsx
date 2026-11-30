@@ -30,6 +30,29 @@ import {
 import { PostTemplatePanel } from './components/PostTemplatePanel'
 
 const EMPTY_DOC = '<p></p>'
+const wordSegmenter = new Intl.Segmenter(undefined, { granularity: 'word' })
+
+function countWords(html) {
+  const template = document.createElement('template')
+  template.innerHTML = html
+  const body = template.content
+
+  body.querySelectorAll('script, style, noscript, template, [hidden]').forEach((node) => {
+    node.remove()
+  })
+  body.querySelectorAll(
+    'address, article, aside, blockquote, br, dd, div, dl, dt, figcaption, figure, footer, h1, h2, h3, h4, h5, h6, header, hr, li, main, nav, ol, p, pre, section, table, td, th, ul',
+  ).forEach((node) => {
+    node.before(' ')
+    node.after(' ')
+  })
+
+  let count = 0
+  for (const segment of wordSegmenter.segment(body.textContent)) {
+    if (segment.isWordLike) count += 1
+  }
+  return count
+}
 const BlogEditor = lazy(() =>
   import('./components/BlogEditor').then((module) => ({ default: module.BlogEditor })),
 )
@@ -56,6 +79,7 @@ export default function App() {
   const [slug, setSlug] = useState('')
   const [slugManual, setSlugManual] = useState(false)
   const [content, setContent] = useState(EMPTY_DOC)
+  const wordCount = useMemo(() => countWords(content), [content])
   const [excerpt, setExcerpt] = useState('')
   const [category, setCategory] = useState('')
   const [mode, setMode] = useState('visual')
@@ -787,6 +811,9 @@ export default function App() {
                 placeholder="Edit raw HTML…"
               />
             )}
+            <div className="editor-word-count">
+              {wordCount.toLocaleString()} {wordCount === 1 ? 'word' : 'words'}
+            </div>
           </section>
           {mode === 'code' ? (
             <PostTemplatePanel

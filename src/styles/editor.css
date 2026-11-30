@@ -12,6 +12,18 @@
   min-height: 0;
 }
 
+.editor-section > .editor-word-count {
+  flex: 0 0 auto;
+  padding: 0.3rem 0.75rem;
+  border-top: 2px solid #111;
+  background: #ffd7f1;
+  color: #111;
+  font-size: 0.8rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
 .blog-editor {
   display: flex;
   flex-direction: column;
