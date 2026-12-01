@@ -54,6 +54,7 @@
   flex: 1 1 auto;
   min-height: 0;
   overflow-y: auto;
+  overflow-wrap: anywhere;
   padding: 1rem 1.15rem 1.5rem;
   outline: none;
   background-color: #fff8fd;
@@ -168,6 +169,11 @@
   }
 }
 
+.blog-editor .tiptap .tableWrapper {
+  overflow-x: auto;
+  padding-inline-end: 4px;
+}
+
 .blog-editor .tiptap table.blog-table {
   border-collapse: collapse;
   margin: 0.75rem 0;
@@ -250,11 +256,13 @@
 
 .blog-editor .tiptap img.align-left {
   float: left;
+  max-width: calc(100% - 1rem);
   margin: 0.35rem 1rem 0.75rem 0;
 }
 
 .blog-editor .tiptap img.align-right {
   float: right;
+  max-width: calc(100% - 1rem);
   margin: 0.35rem 0 0.75rem 1rem;
 }
 
