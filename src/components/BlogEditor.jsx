@@ -5,7 +5,7 @@ import Link from '@tiptap/extension-link'
 import Placeholder from '@tiptap/extension-placeholder'
 import Underline from '@tiptap/extension-underline'
 import Image from '@tiptap/extension-image'
-import { Table } from '@tiptap/extension-table'
+import { Table, TableView } from '@tiptap/extension-table'
 import { TableRow } from '@tiptap/extension-table-row'
 import { TableCell } from '@tiptap/extension-table-cell'
 import { TableHeader } from '@tiptap/extension-table-header'
@@ -119,7 +119,15 @@ export function BlogEditor({
         BlogImage,
         AudioClip,
         VideoClip,
-        Table.configure({
+        Table.extend({
+          addNodeView() {
+            return ({ node }) => {
+              const view = new TableView(node, this.options.cellMinWidth)
+              view.table.className = this.options.HTMLAttributes.class
+              return view
+            }
+          },
+        }).configure({
           resizable: false,
           HTMLAttributes: { class: 'blog-table' },
         }),
