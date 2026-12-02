@@ -51,6 +51,17 @@ export async function publishPostAndIndex({
 
   await bootstrapBlogSite({ token, owner, repo, branch })
 
+  // A repository template keeps the published layout tied to the destination blog.
+  let destinationTemplate
+  try {
+    const { text } = await fetchRepoFileText({
+      token, owner, repo, branch, path: 'blog/post-page-template.html',
+    })
+    destinationTemplate = text
+  } catch (err) {
+    if (err.status !== 404) throw err
+  }
+
   const postUrl = path.startsWith('blog/') ? path.slice('blog/'.length) : path
 
   const publishedContent = await publishImageAssets({ content: safeContent, path, token, owner, repo, branch })
@@ -65,7 +76,13 @@ export async function publishPostAndIndex({
     url: postUrl,
   })
 
-  const postHtml = renderPostPageHtml(templateData, { templateHtml, stylesheets })
+  const postHtml = renderPostPageHtml({
+    ...templateData,
+    BLOG_ROOT: '../'.repeat(postUrl.split('/').length - 1),
+  }, {
+    templateHtml: destinationTemplate ?? templateHtml,
+    stylesheets,
+  })
   const cardHtml = renderPostCardHtml(templateData)
   assertNoUnreplacedPlaceholders(cardHtml, 'Post card template')
   assertNoUnreplacedPlaceholders(postHtml, 'Post page template')
