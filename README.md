@@ -5,7 +5,7 @@ Write a post, add pictures, and publish your own blog. No coding needed.
 
 **[Open the editor →](https://monapdx.github.io/publish-to-github/)**
 
-![Pub2Hub editor](assets/neo-butalist-blog-editor-github.png)
+![Pub2Hub visual editor with the Drafts sidebar, formatting toolbar, and live word count](assets/pub2hub-editor.webp)
 
 Pub2Hub is where you write. GitHub stores your posts, and GitHub Pages makes them into a public website.
 
