@@ -19,7 +19,15 @@ You’ll need a [GitHub account](https://github.com/signup).
 4. Turn on **Add a README** so the repository starts with a file.
 5. Click **Create repository**.
 
-Use a new repository for your blog. You don’t need to copy or fork Pub2Hub.
+You don’t need to copy or fork Pub2Hub. You can also use a repository you already have.
+
+### Add a blog to an existing repository
+
+1. In your repository, switch to the branch you want to publish to. Choose **Add file → Create new file**, enter `blog/posts/.gitkeep` as the filename, and commit it. That one file creates both `blog/` and `blog/posts/`, since Git doesn’t store empty folders.
+2. Follow steps 2 and 3 using your existing repository and the branch you chose.
+3. Write a post and click **Publish → Publish to GitHub**. Pub2Hub saves the post in `blog/posts/` and creates `blog/index.html` if it’s missing. The first publish also creates the folders if you skipped step 1.
+
+If your existing site already deploys with GitHub Pages, use its current deployment setup and make sure it includes the `blog/` folder. Then link to `blog/` from your site.
 
 ## 2. Create your publishing key
 
